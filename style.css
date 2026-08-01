@@ -1,0 +1,398 @@
+/* Reset básico universal */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. CUERPO DE LA PÁGINA 
+   ========================================================================== */
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  color: #2E1F14;
+  line-height: 1.6;
+  background-color: #F8EFDD;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   3. BARRA DE NAVEGACIÓN
+   ========================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 2rem;
+  background-color: rgba(248, 239, 221, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 5px solid #D9A441;
+  box-shadow: 0 4px 15px rgba(46, 31, 20, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #4A3222;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.menu a {
+  color: #4A3222;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: #D9A441;
+  color: #4A3222;
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 3rem 2.5rem;
+  background: #EFDFB8;
+  border: 1px solid #E4CE9C;
+  border-left: 10px solid #6B4A2F;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(74, 50, 34, 0.15);
+}
+
+.hero h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #4A3222;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #4A3222;
+  max-width: 55ch;
+  margin-bottom: 1.5rem;
+}
+
+.boton {
+  display: inline-block;
+  background: #6B4A2F;
+  color: #F8EFDD;
+  font-weight: 700;
+  padding: 0.8rem 1.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+  border-bottom: 3px solid #4A3222;
+  box-shadow: 0 4px 15px rgba(74, 50, 34, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background: #D9A441;
+  color: #4A3222;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(185, 138, 75, 0.5);
+}
+
+/* ==========================================================================
+   5. ESTRUCTURA Y ENCABEZADOS DE SECCIÓN
+   ========================================================================== */
+section {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background: #EFDFB8;
+  border: 1px solid #E4CE9C;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(74, 50, 34, 0.1);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-bottom: 2px dashed #B98A4B;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.tag {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #4A3222;
+  color: #D9A441;
+  padding: 0.25rem 0.7rem;
+  border-radius: 3px;
+  border: 1px dashed #B98A4B;
+}
+
+.section-head h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  color: #4A3222;
+}
+
+.section-note {
+  font-style: italic;
+  color: #6B4A2F;
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   6. TABLA DE UBICACIÓN
+   ========================================================================== */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.directory {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border: 1px solid #E4CE9C;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(74, 50, 34, 0.05);
+}
+
+.directory thead th {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #4A3222;
+  color: #F8EFDD;
+  padding: 0.8rem 1rem;
+  text-align: left;
+}
+
+.directory tbody td {
+  padding: 0.75rem 1rem;
+  color: #2E1F14;
+  border-bottom: 1px solid #E4CE9C;
+  white-space: nowrap;
+}
+
+.directory tbody tr:nth-child(even) {
+  background: rgba(217, 164, 65, 0.08);
+}
+
+.directory tbody tr:hover {
+  background: rgba(185, 138, 75, 0.2);
+  transition: background-color 0.2s ease;
+}
+
+.directory td:last-child {
+  font-weight: 700;
+  color: #6B4A2F;
+}
+
+/* ==========================================================================
+   7. REGLAMENTO
+   ========================================================================== */
+#reglamento ul {
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+  counter-reset: regla;
+}
+
+#reglamento li {
+  position: relative;
+  padding: 1rem 1rem 1rem 3.5rem;
+  background: #FFFFFF;
+  border: 1px solid #E4CE9C;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #2E1F14;
+  counter-increment: regla;
+  box-shadow: 0 2px 6px rgba(74, 50, 34, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#reglamento li::before {
+  content: counter(regla, decimal-leading-zero);
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Special Elite', monospace;
+  color: #8C4A3A;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+#reglamento li:hover {
+  transform: translateX(5px);
+  border-color: #B98A4B;
+}
+
+/* ==========================================================================
+   8. CONTACTO Y BUZÓN DE SUGERENCIAS
+   ========================================================================== */
+.mail-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  margin-top: 1rem;
+}
+
+.mail-box > div:first-child {
+  padding: 1.8rem;
+  background: linear-gradient(160deg, #6B4A2F, #4A3222);
+  color: #F8EFDD;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(46, 31, 20, 0.25);
+}
+
+.mail-box .slot {
+  width: 50px;
+  height: 8px;
+  background: #D9A441;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.mail-box h2 {
+  color: #F8EFDD;
+  font-family: 'Fraunces', serif;
+}
+
+.contact-list {
+  list-style: none;
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.contact-list b {
+  color: #D9A441;
+  margin-right: 0.4rem;
+}
+
+.suggestion-card {
+  padding: 1.6rem;
+  background: #FFFFFF;
+  border: 1px solid #E4CE9C;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  box-shadow: 0 2px 8px rgba(74, 50, 34, 0.05);
+}
+
+.suggestion-card label {
+  font-weight: 700;
+  color: #4A3222;
+  font-size: 0.9rem;
+}
+
+.suggestion-card input,
+.suggestion-card textarea {
+  font-family: 'Source Sans 3', sans-serif;
+  padding: 0.7rem;
+  border: 1px solid #E4CE9C;
+  border-radius: 4px;
+  background: #F8EFDD;
+  color: #2E1F14;
+  font-size: 0.95rem;
+  transition: outline 0.2s ease, border-color 0.2s ease;
+}
+
+.suggestion-card input:focus-visible,
+.suggestion-card textarea:focus-visible {
+  outline: 2px solid #D9A441;
+  outline-offset: 1px;
+  border-color: #B98A4B;
+}
+
+.suggestion-card button {
+  margin-top: 0.4rem;
+  padding: 0.8rem 1rem;
+  background: #6B4A2F;
+  color: #F8EFDD;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.suggestion-card button:hover,
+.suggestion-card button:focus-visible {
+  background: #D9A441;
+  color: #4A3222;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+footer {
+  margin-top: 4rem;
+  padding: 2.5rem 1.5rem;
+  background: #4A3222;
+  text-align: center;
+  border-top: 5px solid #D9A441;
+}
+
+footer h2 {
+  font-family: 'Fraunces', serif;
+  color: #D9A441;
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES & ACCESIBILIDAD
+   ========================================================================== */
+@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+
+  .menu {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .mail-box {
+    grid-template-columns: 1fr;
+  }
+
+  section, .hero {
+    margin: 1.5rem 1rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

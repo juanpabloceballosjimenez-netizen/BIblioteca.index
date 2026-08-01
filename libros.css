@@ -1,0 +1,477 @@
+/* ============================================================
+   Biblioteca Alzate — hoja de estilos
+   ============================================================ */
+
+/* Importa las tipografías de Google Fonts:
+   - Fraunces: fuente serif para títulos (look "editorial/libro antiguo")
+   - Source Sans 3: fuente sans-serif para el texto de cuerpo
+   - Special Elite: fuente tipo máquina de escribir, usada para el "sello" y numeración */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&family=Special+Elite&display=swap');
+
+/* Variables globales (custom properties) para mantener consistencia de color y tipografía en todo el sitio */
+:root{
+  --cream:      #F8EFDD;   /* fondo general, papel claro */
+  --paper:      #EFDFB8;   /* paneles, tarjetas */
+  --paper-dark: #E4CE9C;   /* bordes de tarjetas */
+  --coffee:     #6B4A2F;   /* café medio — acentos, botones */
+  --coffee-deep:#4A3222;   /* café oscuro — texto fuerte */
+  --espresso:   #2E1F14;   /* casi negro — texto principal */
+  --caramel:    #B98A4B;   /* dorado/caramelo — detalles, hover */
+  --gold:       #D9A441;   /* amarillo dorado — sello, subrayados */
+  --stamp-red:  #8C4A3A;   /* rojo-café apagado, solo para el "sello" */
+
+  --font-display: 'Fraunces', serif;       /* fuente para encabezados */
+  --font-body: 'Source Sans 3', sans-serif; /* fuente para párrafos y texto general */
+  --font-stamp: 'Special Elite', monospace; /* fuente decorativa tipo sello/máquina de escribir */
+}
+
+/* Reset básico: hace que padding y border se incluyan dentro del ancho/alto declarado de cada elemento */
+*{ box-sizing: border-box; }
+
+/* Estilos base del body: quita el margen por defecto del navegador,
+   aplica un fondo con un degradado radial sutil sobre el color crema,
+   define el color de texto, la fuente y el interlineado por defecto */
+body{
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top left, rgba(217,164,65,0.10), transparent 55%),
+    var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* Estilo general de todos los <h2>: usa la tipografía display,
+   peso 700 (bold) y color café oscuro para que resalten como títulos */
+h2{
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--coffee-deep);
+  margin: 0;
+}
+
+/* Quita el color y subrayado por defecto de los enlaces,
+   para que hereden el color del elemento contenedor */
+a{ color: inherit; text-decoration: none; }
+
+/* ---------------- navbar: lomo de libros en un estante ---------------- */
+
+/* Barra de navegación superior:
+   - flex para distribuir logo y menú en extremos opuestos
+   - fondo semitransparente con blur (efecto "glassmorphism")
+   - borde inferior dorado grueso como detalle decorativo
+   - sticky para que quede fija arriba al hacer scroll */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 2rem;
+  background-color: rgba(248, 239, 221, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 5px solid #D9A441;
+  box-shadow: 0 4px 15px rgba(46, 31, 20, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;   /* asegura que quede por encima del resto del contenido */
+}
+
+
+
+/* Logo de la marca dentro del navbar */
+.logo{
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+
+/* Contenedor de los enlaces del menú: flex con espacio entre ellos
+   y wrap para que se acomoden en pantallas pequeñas */
+.menu{
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+/* Cada enlace del menú: relleno, tipografía en negrita,
+   bordes redondeados y transición suave para el hover */
+.menu a{
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--cream);
+  border-radius: 3px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Efecto hover del menú: fondo dorado y texto café oscuro */
+.menu a:hover{
+  background: var(--gold);
+  color: var(--coffee-deep);
+}
+
+/* ---------------- hero: portada de libro abierto ---------------- */
+
+/* Sección principal (hero) simulando la portada de un libro:
+   fondo tipo "papel", borde grueso a la izquierda color café
+   y sombra pronunciada para dar efecto de tarjeta elevada */
+.hero{
+  position: relative;   /* necesario para posicionar el sello (::before) dentro */
+  margin: 2.2rem auto;
+  max-width: 880px;
+  padding: 3rem 2.6rem;
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  border-left: 10px solid var(--coffee);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(74,50,34,0.18);
+}
+
+/* Pseudo-elemento que dibuja un "sello" circular estilo
+   fecha de devolución de biblioteca, rotado y semi-transparente,
+   posicionado en la esquina superior derecha del hero */
+.hero::before{
+  content: "ALZATE";
+  position: absolute;
+  top: 1.6rem;
+  right: 1.8rem;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--stamp-red);
+  border-radius: 50%;
+  color: var(--stamp-red);
+  font-family: var(--font-stamp);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  transform: rotate(-14deg);
+  opacity: 0.55;
+  pointer-events: none;   /* evita que el sello bloquee clics sobre el contenido */
+}
+
+/* Título principal dentro del hero: tamaño más grande y ancho máximo
+   para que el texto no se extienda demasiado (mejor legibilidad) */
+.hero h2{
+  font-size: 2rem;
+  max-width: 34ch;
+  margin-bottom: 1rem;
+}
+
+/* Párrafo del hero: limita el ancho de línea y usa el color café oscuro */
+.hero p{
+  max-width: 62ch;
+  color: var(--coffee-deep);
+}
+
+/* Botón principal de llamada a la acción (CTA):
+   fondo café, texto crema, borde inferior más oscuro (efecto "3D suave")
+   y transición para animar el hover */
+.boton{
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: 0.75rem 1.6rem;
+  background: var(--coffee);
+  color: var(--cream);
+  font-weight: 600;
+  border-radius: 3px;
+  border-bottom: 3px solid var(--coffee-deep);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+/* Hover del botón: se aclara a dorado, cambia el color de texto
+   y se eleva levemente (translateY) para dar sensación de "presionable" */
+.boton:hover{
+  background: var(--gold);
+  color: var(--coffee-deep);
+  transform: translateY(-2px);
+}
+
+/* Panel de "libros populares": mismo estilo visual que el hero
+   (tarjeta tipo papel con borde izquierdo café) para mantener consistencia */
+.populares_cards{
+    position: relative;
+  margin: 2.2rem auto;
+  max-width: 880px;
+  padding: 3rem 2.6rem;
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  border-left: 10px solid var(--coffee);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(74,50,34,0.18);
+}
+
+/* Panel de "categorías": idéntico en estilo a .populares_cards y .hero,
+   reutiliza la misma estética de "tarjeta de papel" */
+.categorias_card{
+    position: relative;
+  margin: 2.2rem auto;
+  max-width: 880px;
+  padding: 3rem 2.6rem;
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  border-left: 10px solid var(--coffee);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(74,50,34,0.18);
+}
+
+
+/* ---------------- encabezados de sección ---------------- */
+
+/* Contenedor genérico de cada <section>: centra el contenido
+   y limita su ancho máximo para mantener la lectura cómoda */
+section{
+  max-width: 880px;
+  margin: 2.6rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Encabezado de cada sección: alinea el título en la línea base
+   y agrega una línea punteada dorada debajo, como separador */
+.section-head{
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  border-bottom: 2px dashed var(--caramel);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Tamaño de fuente específico para los h2 dentro de un section-head */
+.section-head h2{ font-size: 1.5rem; }
+
+/* Nota/subtítulo en cursiva debajo del encabezado de sección */
+.section-note{
+  font-style: italic;
+  color: var(--coffee);
+  margin-top: 0.3rem;
+  margin-bottom: 1.2rem;
+}
+
+/* ---------------- tabla de ubicación: ficha de catálogo ---------------- */
+
+/* Tabla de directorio/ubicaciones: bordes colapsados para que se vea
+   como una sola línea entre celdas, con fondo tipo papel y esquinas redondeadas */
+.directory{
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  border-radius: 4px;
+  overflow: hidden;   /* necesario para que border-radius recorte el fondo del thead */
+  box-shadow: 0 4px 14px rgba(74,50,34,0.10);
+}
+
+/* Encabezado de la tabla: fondo café oscuro, texto crema en mayúsculas
+   y tipografía de "sello" para dar look de ficha de catálogo */
+.directory thead th{
+  text-align: left;
+  font-family: var(--font-stamp);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--coffee-deep);
+  color: var(--cream);
+  padding: 0.7rem 1rem;
+}
+
+/* Celdas del cuerpo de la tabla: relleno y línea divisoria inferior sutil */
+.directory tbody td{
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--paper-dark);
+}
+
+/* Filas alternadas (zebra striping) con un tono dorado muy tenue para mejorar la lectura */
+.directory tbody tr:nth-child(even){ background: rgba(217,164,65,0.10); }
+/* Resalta la fila al pasar el mouse por encima */
+.directory tbody tr:hover{ background: rgba(185,138,75,0.20); }
+
+/* ---------------- reglamento: lista tipo tarjetero ---------------- */
+
+/* Lista del reglamento: quita los bullets por defecto y la convierte
+   en una cuadrícula (grid) de "tarjetas" verticales con espacio entre ellas */
+#reglamento ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Cada ítem del reglamento: se comporta como una tarjeta individual,
+   con espacio a la izquierda reservado para el número (ver ::before),
+   y usa un contador CSS personalizado llamado "regla" */
+#reglamento li{
+  position: relative;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  border-radius: 3px;
+  counter-increment: regla;   /* incrementa el contador en cada <li> */
+}
+
+/* Reinicia el contador "regla" a 0 al inicio de la lista */
+#reglamento ul{ counter-reset: regla; }
+
+/* Pseudo-elemento que dibuja el número de regla (con ceros a la izquierda,
+   ej. "01", "02") a la izquierda de cada tarjeta, estilo "sello" */
+#reglamento li::before{
+  content: counter(regla, decimal-leading-zero);
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);   /* centra verticalmente el número respecto a la tarjeta */
+  font-family: var(--font-stamp);
+  color: var(--stamp-red);
+  font-size: 0.9rem;
+}
+
+/* ---------------- contacto: buzón de sugerencias ---------------- */
+
+/* Nota: el selector .mail\.box escapa el punto literal en el nombre de clase "mail.box" */
+
+/* Contenedor de la sección de contacto: grid de dos columnas iguales
+   (una para info de contacto, otra para el formulario de sugerencias) */
+.mail\.box{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+}
+
+/* Primera columna (bloque de información de contacto):
+   fondo con degradado café oscuro, texto crema y esquinas redondeadas,
+   simulando un panel tipo "buzón" */
+.mail\.box > div:first-child{
+  padding: 1.6rem;
+  background: linear-gradient(160deg, var(--coffee), var(--coffee-deep));
+  color: var(--cream);
+  border-radius: 4px;
+}
+
+/* Pequeña barra dorada decorativa que simula la "ranura" del buzón */
+.mail\.box .slot{
+  width: 46px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+}
+
+/* Título dentro del bloque de contacto: se sobreescribe a color crema
+   (en vez del café oscuro por defecto de los h2) para contrastar con el fondo oscuro */
+.mail\.box h2{ color: var(--cream); }
+
+/* Lista de datos de contacto: sin bullets, en grid vertical con espacio entre líneas */
+.contact-list{
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* Las etiquetas en negrita (<b>) dentro de la lista de contacto se resaltan en dorado */
+.contact-list b{ color: var(--gold); margin-right: 0.4rem; }
+
+/* Tarjeta del formulario de sugerencias: fondo tipo papel,
+   organizada como columna flex para apilar labels, inputs y botón */
+.suggestion-card{
+  padding: 1.6rem;
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Etiquetas de los campos del formulario: texto en negrita, tamaño reducido */
+.suggestion-card label{
+  font-weight: 600;
+  color: var(--coffee-deep);
+  font-size: 0.9rem;
+}
+
+/* Campos de texto e input del formulario: fondo crema, borde sutil
+   y permite redimensionar verticalmente el textarea */
+.suggestion-card input,
+.suggestion-card textarea{
+  font-family: var(--font-body);
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--paper-dark);
+  border-radius: 3px;
+  background: var(--cream);
+  color: var(--espresso);
+  resize: vertical;
+}
+
+/* Estado de foco de los campos: contorno dorado para accesibilidad
+   (indica claramente qué campo está activo) */
+.suggestion-card input:focus,
+.suggestion-card textarea:focus{
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* Botón de envío del formulario: mismo estilo base que .boton,
+   pero definido aparte porque aquí es un <button> real (necesita cursor y border: none) */
+.suggestion-card button{
+  margin-top: 0.4rem;
+  padding: 0.7rem 1rem;
+  background: var(--coffee);
+  color: var(--cream);
+  font-weight: 600;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/* Hover del botón de envío: mismo cambio de color que el resto de botones del sitio */
+.suggestion-card button:hover{ background: var(--gold); color: var(--coffee-deep); }
+
+/* ---------------- footer / créditos ---------------- */
+
+/* Pie de página: fondo café oscuro, texto crema, centrado */
+footer{
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  background: var(--coffee-deep);
+  color: var(--cream);
+  text-align: center;
+}
+
+/* Línea divisoria decorativa dentro del footer, sutil y centrada */
+footer hr{
+  border: none;
+  border-top: 1px solid rgba(248,239,221,0.25);
+  max-width: 300px;
+  margin: 0.8rem auto;
+}
+
+/* Título dentro del footer: color dorado y tamaño más pequeño que un h2 normal */
+footer h2{ color: var(--gold); font-size: 1.1rem; }
+
+/* ---------------- responsive ---------------- */
+
+/* Ajustes para pantallas de hasta 640px (móviles):
+   - el navbar pasa de fila a columna
+   - se oculta el sello decorativo del hero (para no saturar la vista)
+   - el grid de contacto pasa de 2 columnas a 1 */
+@media (max-width: 640px){
+  .navbar{ flex-direction: column; align-items: flex-start; }
+  .hero::before{ display: none; }
+  .mail\.box{ grid-template-columns: 1fr; }
+}
+
+/* respeto por preferencias de movimiento reducido:
+   si el usuario configuró su sistema para reducir animaciones,
+   se desactivan todas las transiciones del sitio */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; }
+}

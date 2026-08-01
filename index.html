@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>biblioteca alzate</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <!-- inicio navbar -->
+        <div class="navbar">
+            <div class="logo">📚Bibioteca Alzate📚</div>
+            <div class="menu">
+                <a href="#">Inicio</a>
+                <!-- inicio: libro, prestamo de libros, recargas, ajedres, investigacion -->
+                <a href="libros.html">libros</a>
+                <!-- lugar de libros mas solicitados y leidos por los estudiantes -->
+                <a href="#ubicacion">ubicacion de los libros</a>
+                <!-- tabla para la ubicacion de los libros de los diferentes generos  -->
+                <a href="#reglamento">reglamento</a>
+                <!-- colocar el reglamento de la biblioteca junto el funcionamiento de los pretamos y demas servicios -->
+                <a href="#contacto">contacto</a>
+                <!-- contacto para hacer preguntas o sugerencias al personal de la biblioteca  -->
+                 <a href="#creditos">creditos</a>
+            </div>
+        </div>    
+            
+            <!-- final navbar  -->
+            <!-- inicio hero -->
+            <div class="hero" id="inicio">
+                <h2>
+                    Bienvenido a la Biblioteca del Gilberto
+                    Alzate Avendaño
+                </h2>
+                <p>
+                    Explora,Investiga y Crea.Nuestra Biblioteca esta diseñada
+                    para ser tu centro de apoyo academico y creativo.Aqui
+                    encontraras herramientas para potenciar tus
+                    proyectos,coleciones actualizadas para tus investigaciones y
+                    el ambiente ideal para concentrarse.Explora nuestro
+                    catalogo,solocita asesoria para tus trabajos o simplemete
+                    descubre tu proxima lectura favorita.
+                    <br>
+                    -¿Buscas un libro? Explora nuestro catalogo.
+                    <br>
+                    -¿Necesitas estudiar? Consulta nuestros horarios y
+                    servicios.
+                    <br>
+                    -¿Quieres ayuda? Nuestro equipo esta listo para apoyarte en
+                    lo que necesites.
+                </p>
+                <a href="#reglamento" class="boton">ver reglamento</a>
+            </div>
+            <!-- final hero -->
+                <!-- ubicacion de los libros en las estanterias  -->
+                <section id="ubicacion">
+                    <div class="section-head">
+                        <h2>Ubicacion de los libros</h2>
+                    </div>
+                    <p class="section-note">
+                        encuentra estante exacto de el libro
+                        que buscas antes de venir.
+                    </p>
+                    <table  class="directory">
+                        <thead>
+                            <tr>
+                                <th>Genero</th>
+                                <th>Estante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ficcion</td>
+                                <td>A — 01 a A — 06</td>
+                            </tr>
+                            <tr>
+                                <td>Ciencia</td>
+                                <td>B — 01 a B — 05</td>
+                            </tr>
+                            <tr>
+                                <td>Historia</td>
+                                <td>C — 01 a C — 04</td>
+                            </tr>
+                            <tr>
+                                <td>Investigación</td>
+                                <td>
+                                    D — 01 a D —
+                                    03
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Cómics</td>
+                                <td>F — 01 a F — 03</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <!-- las reglas que se tienen que tener en cuenta a la hora de ir a la biblioteca  -->
+                <section id="reglamento">
+                    <div class="section-head">
+                        <h2>Reglamento</h2>
+                    </div>
+                    <ul>
+                        <li>
+                            sin liquidos
+                        </li>
+                        <li>
+                            sin comida
+                        </li>
+                        <li>
+                            no gritar
+                        </li>
+                        <li>
+                            mantener todo en orden
+                        </li>
+                        <li>
+                            cuidar los implementos de la biblioteca
+                        </li>
+                        <li>
+                            guardar los bolsos en los lockers
+                        </li>
+                        <li>
+                            cumplir con el orario de entrega de los libros
+                        </li>
+                        <li>
+                            respetar el personal y a los de mas usuarios
+                        </li>
+                        <li>
+                            mantener limpio el lugar
+                        </li>
+                        <li>
+                            no hacer uso indebido de los equipos
+                        </li>
+                    </ul>
+                </section>
+                <!-- el contacto para duda y sugerencias a el personal de la biblioteca  -->
+                <section id="contacto">
+                    <div class="mail.box">
+                        <div>
+                            <div class="slot"></div>
+                            <h2>Contactanos</h2>
+                            <p>
+                                ¿Preguntas, sugerencias o un libro que no
+                                encuentras? El personal de la biblioteca
+                                responde aquí.
+                            </p>
+                            <ul class="contact-list">
+                                <li>
+                                    <b>Correo</b> biblioteca@alzate.edu.co
+                                </li>
+                                <li>
+                                    <b>Horario</b> Lun–Vie, 7am–4pm
+                                </li>
+                                <li>
+                                    <b>Ubicación</b> Bloque C, piso 1
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="suggestion-card">
+                            <label for="nombre">Nombre</label>
+                            <input id="nombre" type="text"
+                                placeholder="Tu nombre">
+                            <label for="mensaje">Sugerencia o pregunta</label>
+                            <textarea id="mensaje" rows="4"
+                                placeholder="Escribe aquí..."></textarea>
+                            <button type="button"
+                                onclick="alert('¡Gracias! Tu mensaje fue enviado al personal de la biblioteca.')">Enviar
+                                al buzón</button>
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <!-- aca se ven los creditos de todo el equipo y quien lo hizo  -->
+                  <section id="creditos">
+                     <h2>creditos</h2>
+                    Geronimo velez 
+                    <br>
+                    Emmanuel jaramillo 
+                    <br>
+                    Juan pablo ceballos
+                  </section>
+                </footer>
+                
+            </body>
+        </html>
